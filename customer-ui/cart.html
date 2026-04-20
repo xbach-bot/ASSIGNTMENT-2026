@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Giỏ hàng - SkyShop</title>
+    <link rel="stylesheet" href="./customer-theme.css" />
+  </head>
+  <body>
+    <header class="top-nav">
+      <div class="page-wrap">
+        <div class="brand">SkyShop</div>
+        <nav class="nav-links">
+          <button id="navHome" class="nav-btn">Trang chủ</button>
+          <button id="navOrders" class="nav-btn">Đơn hàng</button>
+          <button id="navCart" class="nav-btn">Giỏ hàng</button>
+          <button id="logoutBtn" class="nav-btn">Đăng xuất</button>
+        </nav>
+      </div>
+    </header>
+
+    <section class="cart-layout">
+      <section class="card section-card">
+        <h2 style="margin:0; font-size:50px; color:#173f88">Giỏ hàng của bạn</h2>
+        <p id="cartInfo" style="margin:4px 0 10px; color:#61759c"></p>
+        <div id="cartItems"></div>
+      </section>
+
+      <aside class="side-summary">
+        <h3 style="margin-top:0">Tóm tắt đơn hàng</h3>
+        <div class="side-row"><span>Tạm tính</span><strong id="sumSub">0 đ</strong></div>
+        <div class="side-row"><span>Phí vận chuyển</span><strong style="color:#6ee3be">Miễn phí</strong></div>
+        <div class="side-row"><span>Giảm giá</span><strong>0 đ</strong></div>
+        <div class="side-total side-row"><span>Tổng cộng</span><span id="sumTotal">0 đ</span></div>
+        <button id="checkoutBtn" class="btn-warn" style="margin-top:10px">Đặt hàng ngay</button>
+        <button id="continueBtn" class="btn-secondary" style="margin-top:8px">Tiếp tục mua sắm</button>
+      </aside>
+    </section>
+
+    <script src="./common.js"></script>
+    <script src="./cart.js"></script>
+  </body>
+</html>

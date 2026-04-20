@@ -1,0 +1,45 @@
+{% extends 'base_customer.html' %}
+{% set title = 'Thanh toán - SkyShop' %}
+{% block body %}
+<section class="checkout-layout">
+  <section class="card section-card">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <strong style="font-size:30px; color:#214795">Thanh toán SkyShop</strong>
+      <a href="{{ url_for('cart') }}" style="font-size:30px">Quay lại giỏ hàng</a>
+    </div>
+    <h1 style="margin:8px 0 4px; font-size:60px; color:#1c4295">Thông tin thanh toán</h1>
+    <p style="margin:0 0 10px; color:#5c7196">Khách hàng: {{ current_user.username }}</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert {{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form method="post" action="{{ url_for('checkout') }}">
+      <input name="full_name" class="input field" placeholder="Họ và tên" required />
+      <input name="phone" class="input field" placeholder="Số điện thoại" required />
+      <input name="address" class="input field" placeholder="Địa chỉ nhận hàng" required />
+      <select name="payment_method" class="select field" required>
+        <option value="Thanh toán khi nhận hàng (COD)">Thanh toán khi nhận hàng (COD)</option>
+        <option value="Chuyển khoản">Chuyển khoản</option>
+      </select>
+      <textarea name="note" class="textarea field" rows="3" placeholder="Ghi chú cho đơn hàng"></textarea>
+      <button class="btn-primary" type="submit">Xác nhận đặt hàng</button>
+    </form>
+  </section>
+
+  <aside class="card section-card">
+    <h2 style="margin:0 0 8px; color:#173f88">Đơn hàng #{{ cart_data['cart']['id'] }}</h2>
+    {% for item in cart_data['items'] %}
+      <div style="border:1px solid var(--line);border-radius:10px;padding:8px;margin-bottom:8px">
+        {{ item.product_name }} ({{ item.product_type }}) x {{ item.quantity }}<br />
+        {{ money(item.unit_price) }}
+      </div>
+    {% endfor %}
+    <div style="margin-top:8px;border:1px solid var(--line);border-radius:10px;padding:8px;font-weight:800">Tổng thanh toán: {{ money(cart_data['total']) }}</div>
+  </aside>
+</section>
+{% endblock %}

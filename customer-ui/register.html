@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đăng ký - SkyShop</title>
+    <link rel="stylesheet" href="./customer-theme.css" />
+  </head>
+  <body>
+    <div class="top-nav"></div>
+    <main class="auth-center">
+      <section class="card form-card" style="width:min(440px, 95vw)">
+        <h2>Tạo tài khoản mới</h2>
+        <p>Đăng ký để bắt đầu mua sắm tại SkyShop.</p>
+
+        <form id="registerForm">
+          <div class="field">
+            <label for="username">Tên đăng nhập</label>
+            <input id="username" class="input" placeholder="Tối thiểu 3 ký tự" required />
+          </div>
+          <div class="field">
+            <label for="password">Mật khẩu</label>
+            <input id="password" class="input" type="password" placeholder="Tối thiểu 6 ký tự" required />
+          </div>
+          <div class="field">
+            <label for="confirmPassword">Xác nhận mật khẩu</label>
+            <input id="confirmPassword" class="input" type="password" placeholder="Nhập lại mật khẩu" required />
+          </div>
+          <button class="btn-primary" type="submit">Đăng ký</button>
+        </form>
+
+        <p class="center-link">Đã có tài khoản? <a href="./login.html">Đăng nhập</a></p>
+      </section>
+    </main>
+
+    <script src="./common.js"></script>
+    <script src="./register.js"></script>
+  </body>
+</html>

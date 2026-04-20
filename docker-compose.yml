@@ -1,0 +1,186 @@
+services:
+  staff-mysql:
+    image: mysql:8.0
+    container_name: staff-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: staff_db
+    ports:
+      - "3307:3306"
+    volumes:
+      - ./db-init/mysql/staff_init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - skyshop-net
+
+  customer-mysql:
+    image: mysql:8.0
+    container_name: customer-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: customer_db
+    ports:
+      - "3308:3306"
+    volumes:
+      - ./db-init/mysql/customer_init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - skyshop-net
+
+  laptop-postgres:
+    image: postgres:16
+    container_name: laptop-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: laptop_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - ./db-init/postgres-laptop/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - skyshop-net
+
+  mobile-postgres:
+    image: postgres:16
+    container_name: mobile-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: mobile_db
+    ports:
+      - "5434:5432"
+    volumes:
+      - ./db-init/postgres-mobile/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - skyshop-net
+
+  staff-service:
+    build: ./staff-service
+    container_name: staff-service
+    environment:
+      DB_HOST: staff-mysql
+      DB_PORT: 3306
+      DB_USER: root
+      DB_PASSWORD: root
+      DB_NAME: staff_db
+    depends_on:
+      - staff-mysql
+    ports:
+      - "3001:3001"
+    networks:
+      - skyshop-net
+
+  customer-service:
+    build: ./customer-service
+    container_name: customer-service
+    environment:
+      DB_HOST: customer-mysql
+      DB_PORT: 3306
+      DB_USER: root
+      DB_PASSWORD: root
+      DB_NAME: customer_db
+      LAPTOP_SERVICE_URL: http://laptop-service:3003
+      MOBILE_SERVICE_URL: http://mobile-service:3004
+    depends_on:
+      - customer-mysql
+      - laptop-service
+      - mobile-service
+    ports:
+      - "3002:3002"
+    networks:
+      - skyshop-net
+
+  laptop-service:
+    build: ./laptop-service
+    container_name: laptop-service
+    environment:
+      DB_HOST: laptop-postgres
+      DB_PORT: 5432
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+      DB_NAME: laptop_db
+    depends_on:
+      - laptop-postgres
+    ports:
+      - "3003:3003"
+    networks:
+      - skyshop-net
+
+  mobile-service:
+    build: ./mobile-service
+    container_name: mobile-service
+    environment:
+      DB_HOST: mobile-postgres
+      DB_PORT: 5432
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+      DB_NAME: mobile_db
+    depends_on:
+      - mobile-postgres
+    ports:
+      - "3004:3004"
+    networks:
+      - skyshop-net
+
+  api-gateway:
+    build: ./api-gateway
+    container_name: api-gateway
+    environment:
+      STAFF_SERVICE_URL: http://staff-service:3001
+      CUSTOMER_SERVICE_URL: http://customer-service:3002
+      LAPTOP_SERVICE_URL: http://laptop-service:3003
+      MOBILE_SERVICE_URL: http://mobile-service:3004
+      BEHAVIOR_SERVICE_URL: http://behavior-service:3005
+    depends_on:
+      - staff-service
+      - customer-service
+      - laptop-service
+      - mobile-service
+      - behavior-service
+    ports:
+      - "8080:8080"
+    networks:
+      - skyshop-net
+
+  behavior-service:
+    build: ./behavior-service
+    container_name: behavior-service
+    environment:
+      CUSTOMER_SERVICE_URL: http://customer-service:3002
+      LAPTOP_SERVICE_URL: http://laptop-service:3003
+      MOBILE_SERVICE_URL: http://mobile-service:3004
+    depends_on:
+      - customer-service
+      - laptop-service
+      - mobile-service
+    ports:
+      - "3005:3005"
+    networks:
+      - skyshop-net
+
+  staff-ui:
+    build: ./staff-ui
+    container_name: staff-ui
+    environment:
+      API_GATEWAY_URL: http://api-gateway:8080
+    depends_on:
+      - api-gateway
+    ports:
+      - "8081:5000"
+    networks:
+      - skyshop-net
+
+  customer-ui:
+    build: ./customer-ui
+    container_name: customer-ui
+    environment:
+      API_GATEWAY_URL: http://api-gateway:8080
+    depends_on:
+      - api-gateway
+    ports:
+      - "8082:5000"
+    networks:
+      - skyshop-net
+
+networks:
+  skyshop-net:
+    driver: bridge

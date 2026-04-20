@@ -1,0 +1,53 @@
+{% extends 'base_customer.html' %}
+{% set title = 'Giỏ hàng - SkyShop' %}
+{% block body %}
+<header class="top-nav">
+  <div class="page-wrap">
+    <div class="brand">SkyShop</div>
+    <nav class="nav-links">
+      <a class="nav-btn" href="{{ url_for('dashboard') }}">Trang chủ</a>
+      <a class="nav-btn" href="{{ url_for('orders') }}">Đơn hàng</a>
+      <a class="nav-btn active" href="{{ url_for('cart') }}">Giỏ hàng</a>
+      <a class="nav-btn" href="{{ url_for('advisor') }}">AI Tư vấn</a>
+      <a class="nav-btn" href="{{ url_for('logout') }}">Đăng xuất</a>
+    </nav>
+  </div>
+</header>
+
+<section class="cart-layout">
+  <section class="card section-card">
+    <h2 style="margin:0; font-size:50px; color:#173f88">Giỏ hàng của bạn</h2>
+    <p style="margin:4px 0 10px; color:#61759c">Khách hàng #{{ current_user.id }} - Mã giỏ hiện tại: #{{ cart.id }} - Trạng thái: {{ cart.status }}</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert {{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    {% if items|length == 0 %}
+      <p>Giỏ hàng trống.</p>
+    {% endif %}
+
+    {% for item in items %}
+    <div class="cart-item">
+      <strong style="font-size:34px;color:#1a3f87">{{ item.product_name }}</strong>
+      <div style="color:#60739a">Loại: {{ item.product_type }} | Số lượng: {{ item.quantity }}</div>
+      <div style="font-weight:700">Đơn giá: {{ money(item.unit_price) }}</div>
+    </div>
+    {% endfor %}
+  </section>
+
+  <aside class="side-summary">
+    <h3 style="margin-top:0">Tóm tắt đơn hàng</h3>
+    <div class="side-row"><span>Tạm tính</span><strong>{{ money(total) }}</strong></div>
+    <div class="side-row"><span>Phí vận chuyển</span><strong style="color:#6ee3be">Miễn phí</strong></div>
+    <div class="side-row"><span>Giảm giá</span><strong>0 đ</strong></div>
+    <div class="side-total side-row"><span>Tổng cộng</span><span>{{ money(total) }}</span></div>
+    <a class="btn-warn" style="display:block; text-align:center; margin-top:10px" href="{{ url_for('checkout') }}">Đặt hàng ngay</a>
+    <a class="btn-secondary" style="display:block; text-align:center; margin-top:8px" href="{{ url_for('dashboard') }}">Tiếp tục mua sắm</a>
+  </aside>
+</section>
+{% endblock %}

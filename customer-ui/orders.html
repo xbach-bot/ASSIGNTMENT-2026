@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lịch sử đơn hàng - SkyShop</title>
+    <link rel="stylesheet" href="./customer-theme.css" />
+  </head>
+  <body>
+    <header class="top-nav">
+      <div class="page-wrap">
+        <div class="brand">SkyShop</div>
+        <nav class="nav-links">
+          <button id="navHome" class="nav-btn">Trang chủ</button>
+          <button id="navOrders" class="nav-btn">Đơn hàng</button>
+          <button id="navCart" class="nav-btn">Giỏ hàng</button>
+          <button id="logoutBtn" class="nav-btn">Đăng xuất</button>
+        </nav>
+      </div>
+    </header>
+
+    <section class="page-wrap" style="margin-top:14px">
+      <article class="card section-card">
+        <h1 style="margin:0 0 10px; font-size:54px; color:#173f88">Lịch sử đơn hàng</h1>
+        <div id="ordersList"></div>
+      </article>
+    </section>
+
+    <script src="./common.js"></script>
+    <script src="./orders.js"></script>
+  </body>
+</html>

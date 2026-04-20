@@ -1,0 +1,27 @@
+{% extends 'base_customer.html' %}
+{% set title = 'Đăng ký - SkyShop' %}
+{% block body %}
+<div class="top-nav"></div>
+<main class="auth-center">
+  <section class="card form-card" style="width:min(440px, 95vw)">
+    <h2>Tạo tài khoản mới</h2>
+    <p>Đăng ký để bắt đầu mua sắm tại SkyShop.</p>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert {{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form method="post" action="{{ url_for('register') }}">
+      <div class="field"><label>Tên đăng nhập</label><input name="username" class="input" placeholder="Tối thiểu 3 ký tự" required /></div>
+      <div class="field"><label>Mật khẩu</label><input name="password" class="input" type="password" placeholder="Tối thiểu 6 ký tự" required /></div>
+      <div class="field"><label>Xác nhận mật khẩu</label><input name="confirm_password" class="input" type="password" placeholder="Nhập lại mật khẩu" required /></div>
+      <button class="btn-primary" type="submit">Đăng ký</button>
+    </form>
+
+    <p class="center-link">Đã có tài khoản? <a href="{{ url_for('login') }}">Đăng nhập</a></p>
+  </section>
+</main>
+{% endblock %}

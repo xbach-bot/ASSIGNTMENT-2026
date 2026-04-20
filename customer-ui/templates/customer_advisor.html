@@ -1,0 +1,66 @@
+{% extends 'base_customer.html' %}
+{% set title = 'AI Tư vấn dịch vụ - SkyShop' %}
+{% block body %}
+<header class="top-nav">
+  <div class="page-wrap">
+    <div class="brand">SkyShop</div>
+    <nav class="nav-links">
+      <a class="nav-btn" href="{{ url_for('dashboard') }}">Trang chủ</a>
+      <a class="nav-btn" href="{{ url_for('orders') }}">Đơn hàng</a>
+      <a class="nav-btn" href="{{ url_for('cart') }}">Giỏ hàng</a>
+      <a class="nav-btn active" href="{{ url_for('advisor') }}">AI Tư vấn</a>
+      <a class="nav-btn" href="{{ url_for('logout') }}">Đăng xuất</a>
+    </nav>
+  </div>
+</header>
+
+<section class="page-wrap" style="margin-top:14px">
+  <article class="card section-card">
+    <h1 style="margin:0 0 8px; color:#173f88">Phân tích hành vi & tư vấn dịch vụ (RAG)</h1>
+    <p style="margin:0 0 12px; color:#5f739a">Đặt câu hỏi về nhu cầu mua sắm, hệ thống sẽ phân tích hành vi khách hàng và gợi ý sản phẩm phù hợp.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert {{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form method="post" action="{{ url_for('advisor') }}">
+      <textarea class="textarea" name="question" rows="4" placeholder="Ví dụ: Tôi cần laptop làm việc và pin tốt, ngân sách khoảng 25 triệu">{{ question }}</textarea>
+      <button class="btn-primary" type="submit" style="margin-top:8px; max-width:220px">Gửi câu hỏi tư vấn</button>
+    </form>
+
+    {% if result %}
+    <div class="card" style="margin-top:12px; padding:12px">
+      {% set seg_map = {'premium':'Cao cấp','budget':'Tiết kiệm','loyal':'Trung thành','explorer':'Khám phá'} %}
+      <p><strong>Phân khúc dự đoán:</strong> {{ seg_map.get(result.segment, result.segment) }} ({{ '%.2f' % result.confidence }})</p>
+      <p style="white-space:pre-wrap"><strong>Tư vấn:</strong>
+    {{ result.answer }}</p>
+
+      <h3>Nguồn KB truy xuất</h3>
+      <ul>
+      {% for src in result.kb_sources %}
+        <li>{{ src }}</li>
+      {% endfor %}
+      </ul>
+
+      <h3>Gợi ý sản phẩm</h3>
+      {% if result.recommendations %}
+      <ul>
+      {% for p in result.recommendations %}
+        <li>
+          <a href="{{ url_for('detail', product_type=p.type, product_id=p.id) }}">{{ p.name }}</a>
+          - {{ p.brand }} - {{ money(p.price) }}
+        </li>
+      {% endfor %}
+      </ul>
+      {% else %}
+      <p>Chưa có gợi ý phù hợp.</p>
+      {% endif %}
+    </div>
+    {% endif %}
+  </article>
+</section>
+{% endblock %}

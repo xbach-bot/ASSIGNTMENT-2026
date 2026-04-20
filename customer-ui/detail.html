@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chi tiết sản phẩm - SkyShop</title>
+    <link rel="stylesheet" href="./customer-theme.css" />
+  </head>
+  <body>
+    <header class="top-nav">
+      <div class="page-wrap">
+        <div class="brand">SkyShop</div>
+        <nav class="nav-links">
+          <button id="navHome" class="nav-btn">Trang chủ</button>
+          <button id="navOrders" class="nav-btn">Đơn hàng</button>
+          <button id="navCart" class="nav-btn">Giỏ hàng</button>
+          <button id="logoutBtn" class="nav-btn">Đăng xuất</button>
+        </nav>
+      </div>
+    </header>
+
+    <section class="detail-layout">
+      <section class="card section-card">
+        <div id="productThumb" class="detail-thumb">?</div>
+      </section>
+
+      <section class="card section-card detail-body">
+        <h1 id="productName">Đang tải...</h1>
+        <p id="productType" style="color:var(--muted)"></p>
+        <p id="productBrand" style="margin:0 0 6px"></p>
+        <p id="productCode" style="margin:0 0 6px"></p>
+        <p id="productStock" style="margin:0 0 6px"></p>
+        <p id="productPrice" style="font-size:34px; font-weight:800; color:#1f4fbc; margin:8px 0"></p>
+        <p style="color:#5e7397">Sản phẩm chính hãng, bảo hành điện tử, hỗ trợ giao nhanh toàn quốc.</p>
+
+        <div class="detail-actions">
+          <button id="addToCartBtn" class="btn-primary">Thêm vào giỏ hàng</button>
+          <button id="buyNowBtn" class="btn-warn">Mua ngay</button>
+        </div>
+      </section>
+    </section>
+
+    <script src="./common.js"></script>
+    <script src="./detail.js"></script>
+  </body>
+</html>

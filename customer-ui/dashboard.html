@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trang chủ - SkyShop</title>
+    <link rel="stylesheet" href="./customer-theme.css" />
+  </head>
+  <body>
+    <header class="top-nav">
+      <div class="page-wrap">
+        <div class="brand">SkyShop</div>
+        <nav class="nav-links">
+          <button id="navHome" class="nav-btn">Trang chủ</button>
+          <button id="navOrders" class="nav-btn">Đơn hàng</button>
+          <button id="navCart" class="nav-btn">Giỏ hàng</button>
+          <button id="navCheckout" class="nav-btn">Thanh toán</button>
+          <button id="logoutBtn" class="nav-btn">Đăng xuất</button>
+        </nav>
+      </div>
+    </header>
+
+    <section class="dashboard-shell">
+      <div id="welcomeMsg" class="alert-success"></div>
+
+      <section class="hero-box">
+        <div>
+          <h2>Khám phá thế giới công nghệ không giới hạn</h2>
+          <p id="helloLine"></p>
+          <div class="hero-search">
+            <input id="searchInput" class="input" placeholder="Tìm theo tên sản phẩm hoặc thương hiệu" />
+            <button id="searchBtn" class="btn-warn" style="width:180px">Tìm kiếm ngay</button>
+          </div>
+          <div class="hero-pill-row">
+            <span id="countLine">0 dòng sản phẩm</span>
+            <span>Giao nhanh toàn quốc</span>
+            <span>Hỗ trợ 24/7</span>
+          </div>
+        </div>
+        <div class="float-shapes">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </section>
+
+      <section class="card products-card">
+        <div class="products-header">
+          <div>
+            <h3>Tất cả sản phẩm</h3>
+            <p id="subLine">0 sản phẩm khả dụng</p>
+          </div>
+          <div id="cartMeta" style="color:#5c7199; font-weight:700"></div>
+        </div>
+        <div id="productsGrid" class="products-grid"></div>
+      </section>
+    </section>
+
+    <script src="./common.js"></script>
+    <script src="./dashboard.js"></script>
+  </body>
+</html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đặt hàng thành công - SkyShop</title>
+    <link rel="stylesheet" href="./customer-theme.css" />
+  </head>
+  <body>
+    <header class="top-nav">
+      <div class="page-wrap">
+        <div class="brand">SkyShop</div>
+        <nav class="nav-links">
+          <button id="navHome" class="nav-btn">Trang chủ</button>
+          <button id="navOrders" class="nav-btn">Đơn hàng</button>
+          <button id="navCart" class="nav-btn">Giỏ hàng</button>
+        </nav>
+      </div>
+    </header>
+
+    <section class="success-wrap">
+      <div id="successMsg" class="alert-success"></div>
+      <article class="card success-card">
+        <div class="success-check">✓</div>
+        <h1 style="margin:0; font-size:62px; color:#1c4295">Đặt hàng thành công!</h1>
+        <p id="successThanks" style="margin:8px 0 14px; color:#60749b"></p>
+        <div class="card" style="padding:12px; text-align:left; max-width:540px; margin:0 auto">
+          <div><strong>Mã đơn hàng:</strong> <span id="orderCode"></span></div>
+          <div><strong>Số sản phẩm:</strong> <span id="itemsCount"></span></div>
+          <div><strong>Tổng thanh toán:</strong> <span id="totalAmount"></span></div>
+        </div>
+        <div style="display:flex; gap:8px; justify-content:center; margin-top:12px">
+          <button id="continueBtn" class="btn-primary" style="max-width:200px">Tiếp tục mua sắm</button>
+          <button id="ordersBtn" class="btn-secondary" style="max-width:220px">Xem lịch sử đơn hàng</button>
+        </div>
+      </article>
+    </section>
+
+    <script src="./common.js"></script>
+    <script src="./success.js"></script>
+  </body>
+</html>

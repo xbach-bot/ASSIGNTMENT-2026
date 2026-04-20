@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bảng điều khiển nhân viên</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='staff.css') }}" />
+  </head>
+  <body>
+    <section class="staff-shell">
+      <header class="staff-top">
+        <strong>Staff Commerce Console</strong>
+        <a class="tiny-btn" href="{{ url_for('logout') }}">Đăng xuất</a>
+      </header>
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="alert {{ category }}">{{ message }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      <div class="staff-grid">
+        <aside class="staff-side">
+          <h2>Vận hành kho</h2>
+          <p>Quản lý tồn kho theo luồng nhân viên riêng.</p>
+          <p><strong>{{ staff_user.display_name }}</strong></p>
+        </aside>
+
+        <main class="staff-main card">
+          <section class="title-block">
+            <h1>Trung tâm quản lý tồn kho</h1>
+            <p>Nhập sản phẩm và cập nhật số lượng tồn.</p>
+          </section>
+
+          <section class="metrics-row">
+            <div><span>Tổng sản phẩm</span><strong>{{ metric_items }}</strong></div>
+            <div><span>Tổng tồn kho</span><strong>{{ metric_qty }}</strong></div>
+            <div><span>Giá trị kho</span><strong>{{ metric_value }}</strong></div>
+          </section>
+
+          <section class="forms-row">
+            <form class="card panel-box" method="post" action="{{ url_for('create_item') }}">
+              <h3>Nhập sản phẩm mới</h3>
+              <div class="split-2">
+                <div>
+                  <label>Loại sản phẩm</label>
+                  <select name="item_type" class="input" required>
+                    <option value="laptop">Laptop</option>
+                    <option value="mobile">Mobile</option>
+                  </select>
+                </div>
+                <div>
+                  <label>Mã sản phẩm</label>
+                  <input name="item_code" class="input" required />
+                </div>
+              </div>
+              <div class="split-2">
+                <div>
+                  <label>Tên sản phẩm</label>
+                  <input name="name" class="input" required />
+                </div>
+                <div>
+                  <label>Số lượng</label>
+                  <input name="quantity" class="input" type="number" min="1" required />
+                </div>
+              </div>
+              <label>Giá</label>
+              <input name="price" class="input" type="number" min="1000" required />
+              <button class="btn-create" type="submit">Thêm vào kho</button>
+            </form>
+
+            <form class="card panel-box" method="post" action="{{ url_for('update_item') }}">
+              <h3>Cập nhật sản phẩm</h3>
+              <label>ID cần cập nhật</label>
+              <input name="id" class="input" type="number" min="1" required />
+              <div class="split-2">
+                <div>
+                  <label>Tên mới</label>
+                  <input name="name" class="input" />
+                </div>
+                <div>
+                  <label>Số lượng mới</label>
+                  <input name="quantity" class="input" type="number" min="1" />
+                </div>
+              </div>
+              <label>Giá mới</label>
+              <input name="price" class="input" type="number" min="1000" />
+              <button class="btn-update" type="submit">Cập nhật thông tin</button>
+            </form>
+          </section>
+
+          <section class="card table-box">
+            <div class="table-head">
+              <h3>Bảng tồn kho</h3>
+              <a class="tiny-btn" href="{{ url_for('dashboard') }}">Tải lại</a>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Loại</th>
+                  <th>Item ID</th>
+                  <th>Tên</th>
+                  <th>Số lượng</th>
+                  <th>Giá</th>
+                  <th>Thành tiền</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for item in items %}
+                <tr>
+                  <td>{{ item.id }}</td>
+                  <td>{{ item.item_type }}</td>
+                  <td>{{ item.item_code }}</td>
+                  <td>{{ item.name }}</td>
+                  <td>{{ item.quantity }}</td>
+                  <td>{{ item.price_text }}</td>
+                  <td>{{ item.subtotal_text }}</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </section>
+        </main>
+      </div>
+    </section>
+  </body>
+</html>

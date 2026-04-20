@@ -1,0 +1,81 @@
+{% extends 'base_customer.html' %}
+{% set title = 'Trang chủ - SkyShop' %}
+{% block body %}
+<header class="top-nav">
+  <div class="page-wrap">
+    <div class="brand">SkyShop</div>
+    <nav class="nav-links">
+      <a class="nav-btn active" href="{{ url_for('dashboard') }}">Trang chủ</a>
+      <a class="nav-btn" href="{{ url_for('orders') }}">Đơn hàng</a>
+      <a class="nav-btn" href="{{ url_for('cart') }}">Giỏ hàng</a>
+      <a class="nav-btn" href="{{ url_for('advisor') }}">AI Tư vấn</a>
+      <a class="nav-btn" href="{{ url_for('checkout') }}">Thanh toán</a>
+      <a class="nav-btn" href="{{ url_for('logout') }}">Đăng xuất</a>
+    </nav>
+  </div>
+</header>
+
+<section class="dashboard-shell">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="alert {{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <section class="hero-box">
+    <div>
+      <h2>Khám phá thế giới công nghệ không giới hạn</h2>
+      <p>Xin chào {{ current_user.username }}. Mua laptop, mobile chính hãng với quy trình đặt hàng nhanh và rõ ràng.</p>
+      <form class="hero-search" method="get" action="{{ url_for('dashboard') }}">
+        <input name="q" class="input" placeholder="Tìm theo tên sản phẩm hoặc thương hiệu" value="{{ q }}" />
+        <button class="btn-warn" style="width:180px" type="submit">Tìm kiếm ngay</button>
+      </form>
+      <div class="hero-pill-row">
+        <span>{{ products|length }}+ dòng sản phẩm</span>
+        <span>Giao nhanh toàn quốc</span>
+        <span>Hỗ trợ 24/7</span>
+      </div>
+    </div>
+    <div class="float-shapes"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  </section>
+
+  <section class="card products-card">
+    <div class="products-header">
+      <div>
+        <h3>Tất cả sản phẩm</h3>
+        <p>{{ products|length }} sản phẩm khả dụng</p>
+      </div>
+      <div style="color:#5c7199; font-weight:700">Giỏ hàng #{{ cart_meta.id }} | Tạm tính: {{ money(cart_total) }}</div>
+    </div>
+
+    <div class="products-grid">
+      {% for p in products %}
+      <article class="p-item">
+        <div class="p-thumb">{{ p.name[0]|upper }}</div>
+        <div class="p-body">
+          <span class="p-badge">{{ p.type|upper }}</span>
+          <div class="p-name">{{ p.name }}</div>
+          <div>Thương hiệu: {{ p.brand }}</div>
+          <div>Mã sản phẩm: {{ p.id }}</div>
+          <div class="p-price">{{ money(p.price) }}</div>
+          <div class="p-actions">
+            <a class="btn-secondary" style="text-align:center" href="{{ url_for('detail', product_type=p.type, product_id=p.id) }}">Xem chi tiết</a>
+            <form method="post" action="{{ url_for('cart_add') }}">
+              <input type="hidden" name="product_type" value="{{ p.type }}" />
+              <input type="hidden" name="product_id" value="{{ p.id }}" />
+              <input type="hidden" name="product_name" value="{{ p.name }}" />
+              <input type="hidden" name="unit_price" value="{{ p.price }}" />
+              <input type="hidden" name="quantity" value="1" />
+              <input type="hidden" name="next_url" value="{{ request.url }}" />
+              <button type="submit">Mua ngay</button>
+            </form>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+</section>
+{% endblock %}

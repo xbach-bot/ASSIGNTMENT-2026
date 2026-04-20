@@ -1,0 +1,57 @@
+{% extends 'base_customer.html' %}
+{% set title = 'Chi tiết sản phẩm - SkyShop' %}
+{% block body %}
+<header class="top-nav">
+  <div class="page-wrap">
+    <div class="brand">SkyShop</div>
+    <nav class="nav-links">
+      <a class="nav-btn" href="{{ url_for('dashboard') }}">Trang chủ</a>
+      <a class="nav-btn" href="{{ url_for('orders') }}">Đơn hàng</a>
+      <a class="nav-btn" href="{{ url_for('cart') }}">Giỏ hàng</a>
+      <a class="nav-btn" href="{{ url_for('advisor') }}">AI Tư vấn</a>
+      <a class="nav-btn" href="{{ url_for('logout') }}">Đăng xuất</a>
+    </nav>
+  </div>
+</header>
+
+<section class="detail-layout">
+  <section class="card section-card"><div class="detail-thumb">{{ product.name[0]|upper }}</div></section>
+  <section class="card section-card detail-body">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert {{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+    <h1>{{ product.name }}</h1>
+    <p style="color:var(--muted)">Loại: {{ 'Điện thoại' if product.type == 'mobile' else 'Laptop' }}</p>
+    <p>Thương hiệu: {{ product.brand }}</p>
+    <p>Mã sản phẩm: {{ product.code }}</p>
+    <p>Số lượng tồn: {{ product.stock_quantity }}</p>
+    <p style="font-size:34px; font-weight:800; color:#1f4fbc; margin:8px 0">{{ money(product.price) }}</p>
+    <p style="color:#5e7397">Sản phẩm chính hãng, hỗ trợ giao nhanh toàn quốc.</p>
+
+    <div class="detail-actions">
+      <form method="post" action="{{ url_for('cart_add') }}">
+        <input type="hidden" name="product_type" value="{{ product.type }}" />
+        <input type="hidden" name="product_id" value="{{ product.id }}" />
+        <input type="hidden" name="product_name" value="{{ product.name }}" />
+        <input type="hidden" name="unit_price" value="{{ product.price }}" />
+        <input type="hidden" name="quantity" value="1" />
+        <input type="hidden" name="next_url" value="{{ request.url }}" />
+        <button class="btn-primary" type="submit">Thêm vào giỏ hàng</button>
+      </form>
+      <form method="post" action="{{ url_for('cart_add') }}">
+        <input type="hidden" name="product_type" value="{{ product.type }}" />
+        <input type="hidden" name="product_id" value="{{ product.id }}" />
+        <input type="hidden" name="product_name" value="{{ product.name }}" />
+        <input type="hidden" name="unit_price" value="{{ product.price }}" />
+        <input type="hidden" name="quantity" value="1" />
+        <input type="hidden" name="go" value="cart" />
+        <button class="btn-warn" type="submit">Mua ngay</button>
+      </form>
+    </div>
+  </section>
+</section>
+{% endblock %}

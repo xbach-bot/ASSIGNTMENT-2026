@@ -1,0 +1,32 @@
+{% extends 'base_customer.html' %}
+{% set title = 'Đặt hàng thành công - SkyShop' %}
+{% block body %}
+<header class="top-nav">
+  <div class="page-wrap">
+    <div class="brand">SkyShop</div>
+    <nav class="nav-links">
+      <a class="nav-btn" href="{{ url_for('dashboard') }}">Trang chủ</a>
+      <a class="nav-btn" href="{{ url_for('orders') }}">Đơn hàng</a>
+      <a class="nav-btn" href="{{ url_for('cart') }}">Giỏ hàng</a>
+    </nav>
+  </div>
+</header>
+
+<section class="success-wrap">
+  <div class="alert success">Đặt hàng thành công! Mã đơn: {{ order.order_code }}</div>
+  <article class="card success-card">
+    <div class="success-check">✓</div>
+    <h1 style="margin:0; font-size:62px; color:#1c4295">Đặt hàng thành công!</h1>
+    <p style="margin:8px 0 14px; color:#60749b">Cảm ơn {{ current_user.username }} đã mua hàng tại SkyShop. Đơn hàng đang được xử lý.</p>
+    <div class="card" style="padding:12px; text-align:left; max-width:540px; margin:0 auto">
+      <div><strong>Mã đơn hàng:</strong> {{ order.order_code }}</div>
+      <div><strong>Số sản phẩm:</strong> {{ order.items_count }}</div>
+      <div><strong>Tổng thanh toán:</strong> {{ money(order.total_amount) }}</div>
+    </div>
+    <div style="display:flex; gap:8px; justify-content:center; margin-top:12px">
+      <a class="btn-primary" style="max-width:200px; text-align:center" href="{{ url_for('dashboard') }}">Tiếp tục mua sắm</a>
+      <a class="btn-secondary" style="max-width:220px; text-align:center" href="{{ url_for('orders') }}">Xem lịch sử đơn hàng</a>
+    </div>
+  </article>
+</section>
+{% endblock %}

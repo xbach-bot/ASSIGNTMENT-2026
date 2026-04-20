@@ -1,0 +1,33 @@
+{% extends 'base_customer.html' %}
+{% set title = 'Lịch sử đơn hàng - SkyShop' %}
+{% block body %}
+<header class="top-nav">
+  <div class="page-wrap">
+    <div class="brand">SkyShop</div>
+    <nav class="nav-links">
+      <a class="nav-btn" href="{{ url_for('dashboard') }}">Trang chủ</a>
+      <a class="nav-btn active" href="{{ url_for('orders') }}">Đơn hàng</a>
+      <a class="nav-btn" href="{{ url_for('cart') }}">Giỏ hàng</a>
+      <a class="nav-btn" href="{{ url_for('advisor') }}">AI Tư vấn</a>
+      <a class="nav-btn" href="{{ url_for('logout') }}">Đăng xuất</a>
+    </nav>
+  </div>
+</header>
+
+<section class="page-wrap" style="margin-top:14px">
+  <article class="card section-card">
+    <h1 style="margin:0 0 10px; font-size:54px; color:#173f88">Lịch sử đơn hàng</h1>
+    {% if orders|length == 0 %}
+      <p>Bạn chưa có đơn hàng nào.</p>
+    {% endif %}
+    {% for order in orders %}
+      <div class="cart-item">
+        <strong style="font-size:32px; color:#173f88">{{ order.order_code or ('ORD' ~ order.id) }}</strong>
+        <div>Trạng thái: {{ order.status }}</div>
+        <div>Tổng tiền: {{ money(order.total_amount) }}</div>
+        <div>Thời gian: {{ order.created_at }}</div>
+      </div>
+    {% endfor %}
+  </article>
+</section>
+{% endblock %}
